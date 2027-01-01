@@ -1,0 +1,248 @@
+--- a/src/WakeCourses.java
++++ b/src/WakeCourses.java
+@@ -1,7 +1,15 @@
+ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+-import java.util.*;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Locale;
++import java.util.Random;
++import java.util.Set;
++import java.util.StringJoiner;
++import java.util.stream.IntStream;
+ 
+ /**
+  * Build the seven WAKECUT routes. All times in the search are exact simulation ticks.
+@@ -9,7 +17,7 @@
+  */
+ public final class WakeCourses {
+     private static final String[] NAMES = {
+-        "Blue Hour", "High Tide", "Crosswind", "Slipstream", "Red Shift", "Sunbreak", "Last Light"
++            "Blue Hour", "High Tide", "Crosswind", "Slipstream", "Red Shift", "Sunbreak", "Last Light"
+     };
+     private static final int HZ = 120;
+     private static final int FIRST = 300;
+@@ -31,34 +39,61 @@
+     // Select contours by travel and changes of direction. Each course has an independent seed.
+     private static List<Gate> design(int index) {
+         Random rng = new Random(0x57414b45L + 7919L * index);
++        int[] heights = new int[GATES];
+         for (int attempt = 0; attempt < 100_000; attempt++) {
+-            List<Gate> gates = new ArrayList<>();
+-            int last = 50, oldDelta = 0, turns = 0, distance = 0;
+-            int low = 100, high = 0, shortest = 100, longest = 0;
+-            for (int i = 0; i < GATES; i++) {
+-                int p, delta;
+-                do {
+-                    p = 22 + rng.nextInt(57);
+-                    delta = p - last;
+-                } while (Math.abs(delta) < 8 || Math.abs(delta) > (i == 0 ? 18 : 36));
+-                if (oldDelta * delta < 0) turns++;
+-                distance += Math.abs(delta);
+-                high = Math.max(p, high);
+-                low = Math.min(p, low);
+-                if (i != 0) {
+-                    shortest = Math.min(shortest,Math.abs(delta));
+-                    longest = Math.max(longest,Math.abs(delta));
+-                }
+-                gates.add(new Gate(FIRST + PERIOD * i, p / 100.0));
+-                oldDelta = delta;
+-                last = p;
++            sample(rng, heights);
++            if (balanced(heights)) {
++                return IntStream.range(0, GATES)
++                        .mapToObj(i -> new Gate(FIRST + PERIOD * i, heights[i] / 100.0))
++                        .toList();
+             }
+-            if (turns >= 8 && turns <= 10 && distance >= 285 && distance <= 308
+-                && low <= 26 && high >= 74 && shortest <= 10 && longest >= 32) return gates;
+         }
+         throw new IllegalStateException("No balanced contour for " + NAMES[index]);
+     }
+ 
++    private static void sample(Random rng, int[] heights) {
++        int last = 50;
++        for (int i = 0; i < heights.length; i++) {
++            int maxJump = i == 0 ? 18 : 36;
++            int jump;
++            do {
++                heights[i] = 22 + rng.nextInt(57);
++                jump = Math.abs(heights[i] - last);
++            } while (jump < 8 || jump > maxJump);
++            last = heights[i];
++        }
++    }
++
++    // Coordinates use integer hundredths to make acceptance independent of rounding.
++    private static boolean balanced(int[] heights) {
++        int last = 50, oldDelta = 0, turns = 0, distance = 0;
++        int low = 100, high = 0, shortest = 100, longest = 0;
++        for (int i = 0; i < heights.length; i++) {
++            int p = heights[i], delta = p - last;
++            if (oldDelta * delta < 0) {
++                turns++;
++            }
++            distance += Math.abs(delta);
++            high = Math.max(p, high);
++            low = Math.min(p, low);
++            if (i != 0) {
++                shortest = Math.min(shortest, Math.abs(delta));
++                longest = Math.max(longest, Math.abs(delta));
++            }
++            oldDelta = delta;
++            last = p;
++        }
++        boolean cadence = between(turns, 8, 10);
++        boolean travel = between(distance, 285, 308);
++        boolean range = low <= 26 && high >= 74;
++        boolean contrast = shortest <= 10 && longest >= 32;
++        return cadence && travel && range && contrast;
++    }
++
++    private static boolean between(int value, int min, int max) {
++        return min <= value && value <= max;
++    }
++
+     private static class Plane {
+         double y = .5;
+         double v;
+@@ -77,33 +112,45 @@
+ 
+     private record Leg(boolean firstDown, int flip, int returnAt) {
+         boolean downAt(int tick) {
+-            return firstDown ^ (tick >= flip && tick < returnAt);
++            return input(firstDown, flip, returnAt, tick);
+         }
+     }
+ 
+-    // Try a single reversal or a short countersteer, quantized to 50 ms.
++    private static boolean input(boolean firstDown, int flip, int returnAt, int tick) {
++        return firstDown ^ (tick >= flip && tick < returnAt);
++    }
++
++    // Try a single reversal or two turns, in 50 ms steps from either end.
++    // Prefer one turn if the extra turn improves precision by less than 1% of the field.
+     // Each end of the leg has at least 250 ms of stable input.
+     private static Leg plan(Plane start, int duration, double target) {
+         double bestCost = Double.POSITIVE_INFINITY;
+-        Leg best = null;
++        Plane p = new Plane();
++        int bestFlip = -1, bestReturn = 0;
++        boolean bestDown = false;
+         for (boolean down : new boolean[]{false, true}) {
+             for (int a = MIN_HOLD; a <= duration - MIN_HOLD; a += GRID) {
+                 for (int b = duration; b >= a + MIN_HOLD; b -= (b == duration ? MIN_HOLD : GRID)) {
+-                    Leg leg = new Leg(down, a, b);
+-                    Plane p = new Plane();
++                    p.clipped = false;
+                     p.y = start.y;
+                     p.v = start.v;
+-                    for (int i=0;i<duration;i++) p.advance(leg.downAt(i));
++                    for (int i = 0; i < duration; i++) {
++                        p.advance(input(down, a, b, i));
++                    }
+                     double cost = Math.abs(p.y - target) + (b == duration ? 0 : 0.01);
+                     if (!p.clipped && cost < bestCost) {
+                         bestCost = cost;
+-                        best = leg;
++                        bestFlip = a;
++                        bestReturn = b;
++                        bestDown = down;
+                     }
+                 }
+             }
+         }
+-        if (best == null) throw new IllegalStateException("No unclipped path");
+-        return best;
++        if (bestFlip < 0) {
++            throw new IllegalStateException("All paths touch the boundary");
++        }
++        return new Leg(bestDown, bestFlip, bestReturn);
+     }
+ 
+     private static void verify(String name, List<Gate> gates, boolean trace) {
+@@ -116,40 +163,65 @@
+         List<Gate> targets = new ArrayList<>(gates);
+         targets.add(new Gate(FINISH, .50));
+         for (Gate goal : targets) {
+-            int origin = tick;
+-            Leg leg = plan(plane,goal.tick - origin,goal.y);
+-            for (; tick < goal.tick; tick++) {
+-                boolean next = leg.downAt(tick - origin);
++            int duration = goal.tick - tick;
++            Leg leg = plan(plane, duration, goal.y);
++            for (int step = 0; step < duration; step++) {
++                boolean next = leg.downAt(step);
+                 if (next != down) {
+-                    if (tick - previous < MIN_HOLD) throw new AssertionError("Short input");
++                    if (tick - previous < MIN_HOLD) {
++                        throw new AssertionError("Short input");
++                    }
+                     switches.add(tick);
+                     previous = tick;
+                     down = next;
+                 }
+                 plane.advance(down);
++                tick++;
+             }
+             double error = Math.abs(plane.y - goal.y);
+-            if (plane.clipped || error > PERFECT) throw new AssertionError(name + " missed at " + tick + " by " + error);
+-            if (goal.tick < FINISH) worst = Math.max(worst,error);
++            if (plane.clipped || error > PERFECT) {
++                throw new AssertionError(name + " missed at " + tick + " by " + error);
++            }
++            if (goal.tick < FINISH) {
++                worst = Math.max(worst, error);
++            }
++        }
++        System.out.printf(Locale.ROOT, "%-12s  %d perfect   %d changes   max error %.6f%n", name,
++                gates.size(), switches.size(), worst);
++        if (trace) {
++            System.out.println("  Toggle before tick (start released) " + switches);
+         }
+-        System.out.printf(Locale.ROOT, "%-12s  %d perfect   %d changes   max error %.6f%n", name,gates.size(),switches.size(),worst);
+-        if (trace) System.out.println("  Toggle before tick (start released) " + switches);
++    }
++
++    private static String encode(String name, List<Gate> gates) {
++        StringJoiner row = new StringJoiner(",", "  {\"name\":\"" + name + "\",\"gates\":[",
++                "]}");
++        for (Gate gate : gates) {
++            row.add(gate.json());
++        }
++        return row.toString();
+     }
+ 
+     public static void main(String[] args) throws IOException {
+         List<String> options = Arrays.asList(args);
+-        StringJoiner days = new StringJoiner(",\n", "// Generated by tooling/src/WakeCourses.java\nwindow.WAKE_COURSES = [\n", "\n];\n");
++        if (!Set.of("--check", "--trace").containsAll(options)) {
++            throw new IllegalArgumentException("Use --check or --trace");
++        }
++        StringJoiner days = new StringJoiner(",\n",
++                "// Generated by tooling/src/WakeCourses.java\nwindow.WAKE_COURSES = [\n", "\n];\n");
+         Set<List<Gate>> routes = new HashSet<>();
+         for (int i = 0; i < NAMES.length; i++) {
+             List<Gate> gates = design(i);
+-            if (!routes.add(gates)) throw new AssertionError("Duplicate route");
++            if (!routes.add(gates)) {
++                throw new AssertionError("Duplicate route");
++            }
+             verify(NAMES[i], gates, options.contains("--trace"));
+-            StringJoiner row = new StringJoiner(",", "  {\"name\":\"" + NAMES[i] + "\",\"gates\":[", "]}");
+-            for (Gate gate : gates) row.add(gate.json());
+-            days.add(row.toString());
++            days.add(encode(NAMES[i], gates));
+         }
+         if (options.contains("--check")) {
+-            if (!Files.readString(OUTPUT).equals(days.toString())) throw new AssertionError("course.js is stale");
++            if (!Files.readString(OUTPUT).equals(days.toString())) {
++                throw new AssertionError("course.js is stale");
++            }
+         } else {
+             Files.writeString(OUTPUT, days.toString());
+         }

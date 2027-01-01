@@ -1,0 +1,15 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>167</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses void verify(java.lang.String name, java.util.List&lt;WakeCourses.Gate&gt; gates, boolean trace)" />
+  <problem_class id="ObjectAllocationInLoop" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Object allocation in loop</problem_class>
+  <description>Object allocation via &lt;code&gt;plan()&lt;/code&gt; call in loop #loc</description>
+  <highlighted_element>plan</highlighted_element>
+  <language>JAVA</language>
+  <offset>22</offset>
+  <length>4</length>
+</problem>
+</problems>

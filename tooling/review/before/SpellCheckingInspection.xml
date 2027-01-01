@@ -1,0 +1,53 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>84</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses WakeCourses.Leg plan(WakeCourses.Plane start, int duration, double target)" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'countersteer'</description>
+  <highlighted_element>countersteer</highlighted_element>
+  <language>JAVA</language>
+  <offset>40</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>105</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses WakeCourses.Leg plan(WakeCourses.Plane start, int duration, double target)" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'unclipped'</description>
+  <highlighted_element>unclipped</highlighted_element>
+  <language>JAVA</language>
+  <offset>62</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>12</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="field" FQNAME="WakeCourses NAMES" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Sunbreak'</description>
+  <highlighted_element>Sunbreak</highlighted_element>
+  <language>JAVA</language>
+  <offset>75</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>7</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="class" FQNAME="WakeCourses" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'WAKECUT'</description>
+  <highlighted_element>WAKECUT</highlighted_element>
+  <language>JAVA</language>
+  <offset>19</offset>
+  <length>7</length>
+</problem>
+</problems>

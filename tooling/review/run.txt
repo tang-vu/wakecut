@@ -1,0 +1,28 @@
+--- before (selected output) ---
+Starting up IntelliJ IDEA 2022.3.3 (build IC-223.8836.41) …done.
+Inspecting with the 'Project Default' profile
+Scanning scope…
+Processing project usages in …/src/WakeCourses.java
+Analyzing code in …/src/WakeCourses.java
+Done.
+--- formatter (selected output) ---
+IntelliJ IDEA 2022.3.3, build IC-223.8836.41 Formatter
+Formatting src/WakeCourses.java...
+OK
+1 file(s) scanned.
+1 file(s) formatted.
+--- after (selected output) ---
+Starting up IntelliJ IDEA 2022.3.3 (build IC-223.8836.41) …done.
+Inspecting with the 'Project Default' profile
+Scanning scope…
+Processing project usages in …/src/WakeCourses.java
+Analyzing code in …/src/WakeCourses.java
+Done.
+--- final generator run with --check ---
+Blue Hour     15 perfect   32 changes   max error 0.015335
+High Tide     15 perfect   29 changes   max error 0.012834
+Crosswind     15 perfect   33 changes   max error 0.015335
+Slipstream    15 perfect   32 changes   max error 0.015083
+Red Shift     15 perfect   30 changes   max error 0.010361
+Sunbreak      15 perfect   29 changes   max error 0.014954
+Last Light    15 perfect   36 changes   max error 0.012835

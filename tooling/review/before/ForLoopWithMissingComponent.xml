@@ -1,0 +1,15 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>121</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses void verify(java.lang.String name, java.util.List&lt;WakeCourses.Gate&gt; gates, boolean trace)" />
+  <problem_class id="ForLoopWithMissingComponent" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">'for' loop with missing components</problem_class>
+  <description>&lt;code&gt;for&lt;/code&gt; statement lacks initializer #loc</description>
+  <highlighted_element>for</highlighted_element>
+  <language>JAVA</language>
+  <offset>12</offset>
+  <length>3</length>
+</problem>
+</problems>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#032437">
+<title>WAKECUT • Air racing</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/type/BarlowCondensed-BlackItalic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="up" viewBox="0 0 24 24"><path d="m5 13 7-7 7 7M5 20l7-7 7 7"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M4 9h3l5-5v16l-5-5H4zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h3l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="screen" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v10H2V6q0-2 2-2M8 20h8m-4 0v-4"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 0v6h-6"/></symbol>
+ <symbol id="medal" viewBox="0 0 24 24"><path d="M6 4h12v4c0 10-12 10-12 0V4Zm0 2H2c0 5 3 6 5 6m11-6h4c0 5-3 6-5 6m-5 3v5m-5 0h10"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+</svg>
+<main id="app" data-view="home">
+  <div id="poster"></div>
+  <canvas id="flight" aria-label="Flight course. Aim for each lime diamond. Hold to climb, release to dive."></canvas>
+  <header id="mast"><div class="ident"><img src="assets/mark.svg" alt=""><span id="brand">AIR RACING</span></div>
+    <nav><button class="small" id="sound" title="Toggle sound (M)" aria-label="Toggle sound"><svg><use href="#speaker"/></svg></button>
+    <button class="small" id="fullscreen" title="Toggle fullscreen (F)" aria-label="Toggle fullscreen"><svg><use href="#full"/></svg></button></nav></header>
+  <section id="home" class="splash">
+    <div id="mastText"><div class="eyebrow"><i></i><span id="edition"></span></div>
+    <h1>WAKE<span>CUT</span></h1>
+    <p class="pitch" id="pitch">Fly through the gates. Set the pace for the next pilot.</p>
+    <div class="controls"><span><svg><use href="#up"/></svg> Hold to climb</span><b></b><span><svg class="flip"><use href="#up"/></svg> Release to dive</span></div>
+    <button id="launch" class="cta"><span>Start flight</span><svg><use href="#right"/></svg></button>
+    <div class="key"><kbd>SPACE</kbd> or press anywhere on the sky</div>
+    </div>
+  </section>
+  <footer id="dock">
+    <div class="track"><small>Today's course</small><strong id="courseName"></strong></div>
+    <div class="record"><small>Top score</small><strong id="record"></strong></div>
+    <div class="rightNav"><button class="sub" id="ranks"><svg><use href="#medal"/></svg>Leaderboard</button><a class="sub" id="spectate" href="?screen=live" target="_blank" rel="noopener" title="Open live leaderboard in a second window"><svg><use href="#screen"/></svg>Booth screen</a></div>
+  </footer>
+  <div id="hud" hidden>
+    <div class="stripe"><div id="gauge"></div></div>
+    <div class="telemetry"><div><small class="you"><i></i><span id="pilot"></span></small><strong id="points">0</strong></div>
+    <div class="competitor"><small><i></i><span id="enemy"></span></small><strong id="opoints">0</strong></div></div>
+    <div class="clock"><small>Time left</small><strong id="time">30.0</strong><button class="small" aria-label="Pause" id="pauseFlight"><svg><use href="#pause"/></svg></button></div>
+    <div id="delta"></div>
+    <div id="flightInfo"><div><b id="action"></b><span id="advice"></span></div><div class="counter"><div id="marks"></div><b id="gateCount">00 / 15</b></div></div>
+  </div>
+  <div id="countdown" hidden><div class="jumbo" id="numeral"></div><p id="instruction"></p></div>
+  <div id="break" hidden class="shade"><div><small>Race suspended</small><h2>PAUSED</h2><button class="cta" id="resume">Resume<svg><use href="#right"/></svg></button><button class="sub" id="abandon">End flight</button></div></div>
+  <section id="result" hidden>
+    <div class="statsWrap"><div class="eyebrow"><i></i><span id="placing"></span></div>
+    <h2 id="headline"></h2><div class="totals"><div><small id="pilotFinal"></small><strong id="total"></strong></div>
+    <div class="duel"><small id="versus"></small><strong id="difference"></strong></div></div>
+    <div class="breakdown" id="breakdown"></div>
+    <div class="buttons"><button id="again" class="cta">Next pilot<svg><use href="#right"/></svg></button>
+    <button class="sub" id="return">Home</button></div><div class="key" id="resetTime"></div></div>
+    <aside class="flightcard"><div class="cardtitle"><span>Flight paths</span><span id="compare"></span></div>
+    <canvas id="chart" aria-label="Flight paths and gate differences"></canvas>
+    <div id="insight"></div><button class="sub" id="review">Replay the decisive gate <svg><use href="#right"/></svg></button></aside>
+  </section>
+  <section id="reviewPane" hidden><div class="eyebrow">SLOW MOTION &nbsp; / &nbsp; 0.5×</div><h2 id="replayTitle"></h2><button class="sub" id="backResult">Back to score</button></section>
+  <section id="board" hidden><div class="rTitle"><div><small id="boardCourse"></small><h2>DAILY TOP 10</h2></div><button id="closeBoard" class="small" aria-label="Close leaderboard"><svg><use href="#cross"/></svg></button></div><div id="scores"></div>
+    <p class="fine" id="scope"></p></section>
+  <section id="live" hidden><div id="broadcast"><div class="eyebrow"><i></i><span id="signal"></span></div><h2 id="liveHeading"></h2>
+    <canvas id="raceView" width="900" height="520" aria-label="Live race feed"></canvas>
+    <div id="raceTicker"></div><div id="liveCompare"></div></div><div id="wall"><small id="liveCourse"></small><h3>DAILY TOP 10</h3><div id="wallRows"></div></div></section>
+  <div id="memo" role="status"></div>
+  <noscript>Turn on JavaScript to fly.</noscript>
+</main>
+<script src="course.js"></script><script src="physics.js"></script><script src="store.js"></script><script src="sound.js"></script><script src="draw.js"></script><script src="game.js"></script>
+</body></html>

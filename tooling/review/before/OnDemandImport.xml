@@ -1,0 +1,15 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>4</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/WakeCourses.java" />
+  <problem_class id="OnDemandImport" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">'*' import</problem_class>
+  <description>Package import &lt;code&gt;import java.util.*;&lt;/code&gt; #loc</description>
+  <highlighted_element>import java.util.*;</highlighted_element>
+  <language>JAVA</language>
+  <offset>0</offset>
+  <length>19</length>
+</problem>
+</problems>

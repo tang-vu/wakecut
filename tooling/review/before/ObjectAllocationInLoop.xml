@@ -1,0 +1,77 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>147</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses void main(java.lang.String[] args)" />
+  <problem_class id="ObjectAllocationInLoop" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Object allocation in loop</problem_class>
+  <description>Object allocation &lt;code&gt;new StringJoiner()&lt;/code&gt; in loop #loc</description>
+  <highlighted_element>StringJoiner</highlighted_element>
+  <language>JAVA</language>
+  <offset>35</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>147</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses void main(java.lang.String[] args)" />
+  <problem_class id="ObjectAllocationInLoop" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Object allocation in loop</problem_class>
+  <description>Object allocation via string concatenation in loop #loc</description>
+  <highlighted_element>&quot; {\&quot;name\&quot;:\&quot;&quot; + NAMES[i] + &quot;\&quot;,\&quot;gates\&quot;:[&quot;</highlighted_element>
+  <language>JAVA</language>
+  <offset>53</offset>
+  <length>46</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>35</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses java.util.List&lt;WakeCourses.Gate&gt; design(int index)" />
+  <problem_class id="ObjectAllocationInLoop" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Object allocation in loop</problem_class>
+  <description>Object allocation &lt;code&gt;new ArrayList&lt;&gt;()&lt;/code&gt; in loop #loc</description>
+  <highlighted_element>ArrayList&lt;&gt;</highlighted_element>
+  <language>JAVA</language>
+  <offset>35</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>52</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses java.util.List&lt;WakeCourses.Gate&gt; design(int index)" />
+  <problem_class id="ObjectAllocationInLoop" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Object allocation in loop</problem_class>
+  <description>Object allocation &lt;code&gt;new Gate()&lt;/code&gt; in loop #loc</description>
+  <highlighted_element>Gate</highlighted_element>
+  <language>JAVA</language>
+  <offset>30</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>92</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses WakeCourses.Leg plan(WakeCourses.Plane start, int duration, double target)" />
+  <problem_class id="ObjectAllocationInLoop" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Object allocation in loop</problem_class>
+  <description>Object allocation &lt;code&gt;new Leg()&lt;/code&gt; in loop #loc</description>
+  <highlighted_element>Leg</highlighted_element>
+  <language>JAVA</language>
+  <offset>34</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/WakeCourses.java</file>
+  <line>93</line>
+  <module>wakecut</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="method" FQNAME="WakeCourses WakeCourses.Leg plan(WakeCourses.Plane start, int duration, double target)" />
+  <problem_class id="ObjectAllocationInLoop" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Object allocation in loop</problem_class>
+  <description>Object allocation &lt;code&gt;new Plane()&lt;/code&gt; in loop #loc</description>
+  <highlighted_element>Plane</highlighted_element>
+  <language>JAVA</language>
+  <offset>34</offset>
+  <length>5</length>
+</problem>
+</problems>

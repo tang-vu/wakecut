@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WAKECUT | Media</title>
+<style>body{background:#032337;color:#fffef2;max-width:720px;margin:5vh auto;padding:2rem;font:18px/1.6 system-ui}a{color:#dcff55}img{width:100%;margin:1rem 0}h1{font-style:italic;font-weight:950;letter-spacing:-2px}li{margin:.7em 0}</style>
+<h1>WAKECUT / MEDIA</h1><a href="../">Play the game</a>
+<img src="Wakecut-01.jpg" alt="WAKECUT main menu"><ul>
+<li><a id="video" download="WAKECUT-Cloud9.mp4">Preparing the 72-second demo…</a></li>
+<li><a href="Wakecut-01.jpg" download>Title screen</a></li>
+<li><a href="Wakecut-02.jpg" download>Race</a></li>
+<li><a href="Wakecut-03.jpg" download>Spectator screen</a></li>
+<li><a href="Wakecut-04.jpg" download>Score card</a></li>
+<li><a href="Wakecut-05.jpg" download>Course checks</a></li></ul>
+<p>The video uses scripted inputs to demonstrate a race on a clean recording profile. The live game records your own flight.</p><script>
+const anchor=document.querySelector('#video');
+async function prepare(){
+ const parts=await Promise.all(Array.from({length:7},async(_,i)=>{
+   const response=await fetch('film-0'+i);
+   if(!response.ok)throw Error('Download unavailable');
+   return response.arrayBuffer();
+ }));
+ const film=new Blob(parts,{type:'video/mp4'});
+ if(film.size!==13769024)throw Error('Incomplete download');
+ const bytes=await crypto.subtle.digest('SHA-256',await film.arrayBuffer());
+ if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')!=='3c639a118b0b349eeae600613b51527ccc61eaaa100f63ddeb8e2faabfcddc52')throw Error('Video check failed');
+ anchor.href=URL.createObjectURL(film);
+ anchor.textContent='Download demo video';
+}
+prepare().catch(()=>{anchor.textContent='Unable to load video. Refresh when online.'});
+</script></html>
