@@ -2,7 +2,7 @@
 
 **The person ahead of you in line just became your rival.**
 
-[Fly now](https://tang-vu.github.io/wakecut/) · [Open the booth screen](https://tang-vu.github.io/wakecut/?screen=live) · [JetBrains workflow](AI_SHOWCASE.md) · [Course verification](tooling/EVIDENCE.md)
+[Fly now](https://tang-vu.github.io/wakecut/) · [Watch the 72-second demo](https://youtu.be/jWcM9FnNdMc) · [Open the booth screen](https://tang-vu.github.io/wakecut/?screen=live) · [JetBrains workflow](AI_SHOWCASE.md) · [Course verification](tooling/EVIDENCE.md)
 
 ![WAKECUT title screen](media/Wakecut-01.jpg)
 
